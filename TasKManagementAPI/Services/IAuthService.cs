@@ -6,5 +6,6 @@ namespace TasKManagementAPI.Services
     {
 
         Task<UserReasponseDto> RegisterAsync(RegisterDto registerDto);
+        Task<LoginReasponseDto> LoginAsync(LoginDto loginDto);
     }
 }

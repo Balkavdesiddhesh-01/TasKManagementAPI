@@ -39,6 +39,22 @@ namespace TasKManagementAPI.Controllers
           }
         }
 
-
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] LoginDto loginDto)
+        {
+            try
+            {
+                var reasponse = await _authService.LoginAsync(loginDto);
+                return Ok(reasponse);
+            }
+            catch(UnauthorizedAccessException ex)
+            {
+                return Unauthorized(new { message = ex.Message });
+            }
+            catch(Exception ex)
+            {
+                return StatusCode(500, new { message = "An error occurred during login", details = ex.Message });
+            }
+        }
     }
 }
