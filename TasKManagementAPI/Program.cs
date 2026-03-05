@@ -21,6 +21,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 //register Auth Service
 builder.Services.AddScoped<IAuthService, AuthService>();
 
+builder.Services.AddScoped<ITaskService, TaskService>();
+
 
 //configure jwt authentication
 builder.Services.AddAuthentication(options =>
