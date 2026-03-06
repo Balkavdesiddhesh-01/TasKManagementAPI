@@ -99,6 +99,85 @@ namespace TasKManagementAPI.Controllers
         }
 
 
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateTask(int id, [FromBody] UpdateTaskDto updateTaskDto)
+        {
+            try
+            {
+                var userId = User.GetUserId();
+                var task = await _taskService.UpdateTaskAsync(id, updateTaskDto, userId);
+
+                if (task == null)
+                {
+                    return NotFound(new { message = "task not found or you dont have permission to update it" });
+                }
+
+                return Ok(task);
+
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Unauthorized(new { message = ex.Message });
+            }
+            catch(Exception ex)
+            {
+                return StatusCode(500, new { message = "an error acccurred while updating task", details = ex});
+            }
+
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteTask(int id)
+        {
+            try
+            {
+                var userid = User.GetUserId();
+
+                var success = await _taskService.DeleteTaskAsync(id, userid);
+
+                if(!success)
+                {
+                    return NotFound(new { message = "task not found or you dont have permission to delete it" });
+                }
+
+                return NoContent();
+            }
+            catch(UnauthorizedAccessException ex)
+            {
+                return Unauthorized(new { message = ex.Message });
+            }
+            catch(Exception ex)
+            {
+                return StatusCode(500, new { message = "An error accurred while deleting the task", details = ex.Message });
+            }
+
+        }
+
+        [HttpPatch("{id}/toggle")]
+        public async Task<IActionResult> ToggleTaskCompletion(int id)
+        {
+            try
+            {
+                var userid = User.GetUserId();
+                var task = await _taskService.ToggleTaskCompletionAsync(id, userid);
+
+                if(task == null)
+                {
+                    return NotFound(new { messgae = "Task not found or you dont have permission to modify it" });
+                }
+
+                return Ok(task);
+            }
+            catch(UnauthorizedAccessException ex)
+            {
+                return Unauthorized(new { message = ex.Message });
+            }
+            catch(Exception ex)
+            {
+                return StatusCode(500, new { message = "An error accured while toggling task completion", details = ex.Message });
+            }
+        }
+
 
     }
 }
